@@ -1,0 +1,20 @@
+CREATE TABLE ratings {
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    
+    letterboxd_slug TEXT UNIQUE,
+    imdb_id TEXT,
+
+    title TEXT,
+    year INTEGER,
+
+    letterboxd_rating REAL,
+    imdb_rating INTEGER,
+
+    last_synced TIMESTAMP,
+    updated_at TIMESTAMP
+};
+
+CREATE TABLE sync_state (
+    key TEXT PRIMARY KEY,
+    value TEXT
+);
